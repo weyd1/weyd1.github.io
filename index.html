@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Mini App</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--tg-theme-bg-color);
+            color: var(--tg-theme-text-color);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            opacity: 0.6;
+            margin-bottom: 30px;
+        }
+
+        button {
+            width: 100%;
+            padding: 17px;
+            margin-bottom: 12px;
+            border: none;
+            border-radius: 16px;
+            background: var(--tg-theme-button-color);
+            color: var(--tg-theme-button-text-color);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚀 Мой Mini App</h1>
+
+    <div class="subtitle">
+        Добро пожаловать
+    </div>
+
+    <button onclick="test()">
+        🧪 Проверить приложение
+    </button>
+
+    <button onclick="game()">
+        🎮 Игры
+    </button>
+
+    <button onclick="tools()">
+        🧰 Инструменты
+    </button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+
+        tg.ready();
+        tg.expand();
+
+        function test() {
+            tg.showAlert("Mini App работает!");
+        }
+
+        function game() {
+            tg.showAlert("Здесь будут игры.");
+        }
+
+        function tools() {
+            tg.showAlert("Здесь будут инструменты.");
+        }
+    </script>
+
+</body>
+</html>
