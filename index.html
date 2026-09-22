@@ -1,93 +1,281 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYSTEM ERROR</title>
 
-    <title>My Mini App</title>
+<style>
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#020202;
+  color:#aaa;
+}
 
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+body{
+  font-family:"Courier New",monospace;
+  font-size:14px;
+}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+#screen{
+  position:fixed;
+  inset:0;
+  padding:18px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#151515 0,#050505 55%,#000 100%);
+}
 
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--tg-theme-bg-color);
-            color: var(--tg-theme-text-color);
-        }
+/* CRT-полосы */
+#screen:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    #fff 4px
+  );
+  opacity:.025;
+}
 
-        h1 {
-            text-align: center;
-            margin-top: 20px;
-        }
+.top{
+  color:#666;
+  border-bottom:1px solid #292929;
+  padding-bottom:8px;
+  margin-bottom:12px;
+}
 
-        .subtitle {
-            text-align: center;
-            opacity: 0.6;
-            margin-bottom: 30px;
-        }
+.red{color:#a00000}
+.dim{color:#505050}
+.white{color:#ddd}
 
-        button {
-            width: 100%;
-            padding: 17px;
-            margin-bottom: 12px;
-            border: none;
-            border-radius: 16px;
-            background: var(--tg-theme-button-color);
-            color: var(--tg-theme-button-text-color);
-            font-size: 17px;
-            font-weight: 600;
-        }
+.grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:25px;
+  height:calc(100vh - 70px);
+}
 
-        button:active {
-            transform: scale(0.98);
-        }
-    </style>
+.log{
+  overflow:hidden;
+  line-height:1.5;
+}
+
+.line{
+  white-space:nowrap;
+}
+
+.name{
+  color:#ddd;
+  font-weight:bold;
+}
+
+.word{
+  color:#606060;
+  margin-left:20px;
+}
+
+.side{
+  border-left:1px solid #222;
+  padding-left:15px;
+  color:#4d4d4d;
+}
+
+.warning{
+  color:#8d0000;
+  font-weight:bold;
+  font-size:20px;
+  margin-bottom:18px;
+}
+
+.bar{
+  height:8px;
+  background:#151515;
+  border:1px solid #303030;
+  margin:8px 0 18px;
+}
+
+.fill{
+  height:100%;
+  width:73%;
+  background:#666;
+  animation:load 1.8s infinite;
+}
+
+.blink{
+  animation:blink .6s steps(2) infinite;
+}
+
+@keyframes blink{
+  50%{opacity:0}
+}
+
+@keyframes load{
+  0%{width:12%}
+  55%{width:88%}
+  100%{width:38%}
+}
+
+@media(max-width:700px){
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .side{
+    display:none;
+  }
+
+  .word{
+    margin-left:8px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>🚀 Мой Mini App</h1>
+<div id="screen">
 
-    <div class="subtitle">
-        Добро пожаловать
+  <div class="top">
+    LOCAL TERMINAL //
+    CONNECTION UNKNOWN //
+    <span class="red blink">UNSTABLE</span>
+  </div>
+
+  <div class="grid">
+
+    <div class="log" id="log"></div>
+
+    <div class="side">
+
+      <div class="warning">
+        !! WARNING !!
+      </div>
+
+      <div>
+        UNAUTHORIZED PROCESS DETECTED
+      </div>
+
+      <div class="bar">
+        <div class="fill"></div>
+      </div>
+
+      <div>
+        MEMORY SCAN:
+        <span class="white">ACTIVE</span>
+      </div>
+
+      <div>
+        NETWORK:
+        <span class="red">UNKNOWN</span>
+      </div>
+
+      <div>
+        FILES:
+        <span class="dim">SEARCHING...</span>
+      </div>
+
+      <br>
+
+      <div class="dim">
+        DO NOT CLOSE THIS WINDOW
+      </div>
+
+      <br>
+
+      <div class="blink">_</div>
+
     </div>
 
-    <button onclick="test()">
-        🧪 Проверить приложение
-    </button>
+  </div>
 
-    <button onclick="game()">
-        🎮 Игры
-    </button>
+</div>
 
-    <button onclick="tools()">
-        🧰 Инструменты
-    </button>
+<script>
 
-    <script>
-        const tg = window.Telegram.WebApp;
+const names = [
+  "ВОВА САВИН",
+  "ВОВА САВИН",
+  "ВОВА САВИН",
+  "ВОВА САВИН",
+  "ВОВА САВИН"
+];
 
-        tg.ready();
-        tg.expand();
+const words = [
+  "NULL",
+  "BLACKOUT",
+  "GHOST",
+  "MEMORY",
+  "ACCESS",
+  "UNKNOWN",
+  "VOID",
+  "TRACE",
+  "SYSTEM",
+  "ERROR",
+  "NIGHT",
+  "CORRUPTED",
+  "SIGNAL",
+  "LOCAL",
+  "SHADOW",
+  "PROCESS",
+  "DENIED",
+  "ARCHIVE",
+  "STATIC",
+  "REBOOT",
+  "404"
+];
 
-        function test() {
-            tg.showAlert("Mini App работает!");
-        }
+const log = document.getElementById("log");
 
-        function game() {
-            tg.showAlert("Здесь будут игры.");
-        }
+function addLine(){
 
-        function tools() {
-            tg.showAlert("Здесь будут инструменты.");
-        }
-    </script>
+  const line = document.createElement("div");
+
+  line.className = "line";
+
+  const name =
+    names[Math.floor(Math.random() * names.length)];
+
+  const word =
+    words[Math.floor(Math.random() * words.length)];
+
+  const num =
+    Math.floor(Math.random() * 999999)
+    .toString()
+    .padStart(6,"0");
+
+  const hex =
+    Math.random()
+    .toString(16)
+    .slice(2,8)
+    .toUpperCase();
+
+  line.innerHTML =
+    `<span class="dim">[${num}]</span>
+     <span class="name">${name}</span>
+     <span class="word">// ${word} ${hex}</span>`;
+
+  log.appendChild(line);
+
+  if(log.children.length > 80){
+    log.removeChild(log.firstChild);
+  }
+}
+
+/* Заполняем экран */
+for(let i=0;i<45;i++){
+  addLine();
+}
+
+/* Бесконечный поток */
+setInterval(addLine,90);
+
+</script>
 
 </body>
 </html>
